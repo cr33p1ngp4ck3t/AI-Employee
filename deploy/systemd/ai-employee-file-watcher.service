@@ -1,0 +1,18 @@
+[Unit]
+Description=AI Employee File System Watcher
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ai-employee
+Environment=PATH=/home/ubuntu/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=/home/ubuntu/ai-employee/.env
+ExecStart=/home/ubuntu/.local/bin/uv run --project watchers python watchers/filesystem_watcher.py --vault-path ./vault
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,24 @@
+# Cloud VM .env — AI Employee Cloud Agent
+# This is the CLOUD config — drafts only, no payments, no WhatsApp
+
+# Mode
+DRY_RUN=false
+AGENT_ZONE=cloud
+
+# Vault
+VAULT_PATH=/home/ubuntu/ai-employee/vault
+
+# Gmail (read + draft only on cloud)
+GMAIL_CREDENTIALS_PATH=/home/ubuntu/ai-employee/watchers/credentials.json
+GMAIL_TOKEN_PATH=/home/ubuntu/ai-employee/watchers/token.json
+
+# Odoo (cloud instance)
+ODOO_URL=http://localhost:8069
+ODOO_DB=ai_employee
+ODOO_USER=admin
+ODOO_PASSWORD=CHANGE_ME
+
+# Cloud agent limits — draft only, no direct sends
+CLOUD_DRAFT_ONLY=true
+MAX_EMAILS_PER_HOUR=10
+MAX_PAYMENTS_PER_HOUR=0

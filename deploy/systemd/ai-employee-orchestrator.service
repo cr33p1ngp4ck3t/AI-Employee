@@ -1,0 +1,19 @@
+[Unit]
+Description=AI Employee Orchestrator (Cloud Agent)
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ai-employee
+Environment=PATH=/home/ubuntu/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=/home/ubuntu/ai-employee/.env
+ExecStart=/home/ubuntu/.local/bin/uv run --project watchers python orchestrator/orchestrator.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

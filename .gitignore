@@ -1,0 +1,38 @@
+# Environment & Secrets
+.env
+credentials.json
+token.json
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Node
+node_modules/
+package-lock.json
+
+# Obsidian workspace (user-specific, not shared)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Logs (keep structure, ignore contents)
+vault/Logs/*.json
+
+# WhatsApp session data
+whatsapp_session/

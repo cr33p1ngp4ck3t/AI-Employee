@@ -1,0 +1,16 @@
+[Unit]
+Description=AI Employee Vault Sync (Git-based)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/ai-employee
+ExecStart=/home/ubuntu/ai-employee/deploy/vault-sync.sh
+Restart=on-failure
+RestartSec=60
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
